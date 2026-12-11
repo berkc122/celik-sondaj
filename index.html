@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Çelik Sondaj - Balıkesir Çelik Sondaj Ltd. Şti.</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: #0b0d10;
+            color: #ffffff;
+        }
+
+        body {
+            background-color: #0b0d10;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        svg {
+            max-width: 100%;
+            max-height: 100%;
+            display: block;
+        }
+
+        /* --- NAV BAR --- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #0f1217;
+            padding: 18px 6%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid #ff6b00;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #ffffff;
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            flex-shrink: 0;
+        }
+
+        .logo strong {
+            color: #ff6b00;
+        }
+
+        .menu-checkbox,
+        .hamburger-btn,
+        .close-btn,
+        .menu-overlay {
+            display: none;
+        }
+
+        .nav-menu ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-menu a {
+            color: #e1e1e1;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-menu a:hover {
+            color: #ff6b00;
+        }
+
+        /* MOBİL MENÜ */
+        @media (max-width: 768px) {
+            .hamburger-btn {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: #ffffff;
+                cursor: pointer;
+                width: 40px;
+                height: 40px;
+                border-radius: 4px;
+                background: rgba(255, 107, 0, 0.1);
+                border: 1px solid rgba(255, 107, 0, 0.3);
+            }
+
+            .hamburger-btn svg {
+                width: 26px;
+                height: 26px;
+            }
+
+            .menu-checkbox {
+                display: none;
+            }
+
+            .menu-overlay {
+                display: block;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100vw;
+                height: 100vh;
+                background: rgba(0, 0, 0, 0.8);
+                opacity: 0;
+                visibility: hidden;
+                transition: opacity 0.3s ease, visibility 0.3s ease;
+                z-index: 9998;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -280px;
+                width: 280px;
+                height: 100vh;
+                background-color: #12151c;
+                box-shadow: -5px 0 25px rgba(0, 0, 0, 0.9);
+                padding: 70px 20px 30px;
+                transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+                z-index: 9999;
+                display: flex;
+                flex-direction: column;
+            }
+
+            .nav-menu ul {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .nav-menu li {
+                border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            }
+
+            .nav-menu ul label {
+                display: block;
+                width: 100%;
+            }
+
+            .nav-menu a {
+                display: block;
+                padding: 16px 10px;
+                color: #ffffff;
+                font-size: 1rem;
+            }
+
+            .close-btn {
+                display: flex;
+                position: absolute;
+                top: 18px;
+                left: 18px;
+                color: #ff6b00;
+                cursor: pointer;
+                width: 36px;
+                height: 36px;
+                align-items: center;
+                justify-content: center;
+                border-radius: 50%;
+                background: rgba(255, 255, 255, 0.08);
+            }
+
+            .close-btn svg {
+                width: 22px;
+                height: 22px;
+            }
+
+            .menu-checkbox:checked ~ .nav-menu {
+                right: 0 !important;
+            }
+
+            .menu-checkbox:checked ~ .menu-overlay {
+                opacity: 1 !important;
+                visibility: visible !important;
+            }
+        }
+
+        /* --- HERO --- */
+        .hero {
+            min-height: 85vh;
+            background: linear-gradient(rgba(11, 13, 16, 0.85), rgba(11, 13, 16, 0.9)), 
+                        url('https://images.unsplash.com/photo-1541888946425-d0fbb186a5b3?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            text-transform: uppercase;
+        }
+
+        .hero h1 span {
+            color: #ff6b00;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #cccccc;
+            margin-bottom: 30px;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background-color: #ff6b00;
+            color: #ffffff;
+            padding: 14px 32px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: none;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #e05e00;
+            transform: translateY(-2px);
+        }
+
+        section {
+            padding: 80px 6%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            text-transform: uppercase;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background-color: #ff6b00;
+        }
+
+        /* EKİBİMİZ */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        .team-card {
+            background-color: #141820;
+            border: 1px solid #222733;
+            border-radius: 8px;
+            overflow: hidden;
+            text-align: center;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px);
+            border-color: #ff6b00;
+        }
+
+        .team-info {
+            padding: 25px 20px;
+        }
+
+        .team-info h3 {
+            color: #ffffff;
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .team-info span {
+            color: #ff6b00;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        /* HİZMETLER */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: #141820;
+            border: 1px solid #222733;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: #ff6b00;
+        }
+
+        .service-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .service-info {
+            padding: 25px;
+        }
+
+        .service-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            color: #ff6b00;
+        }
+
+        .service-info p {
+            color: #aaaaaa;
+            font-size: 0.95rem;
+        }
+
+        /* HAKKIMIZDA */
+        .about-container {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #ffffff;
+        }
+
+.about-text {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 8px;
+            border: 2px solid #ff6b00;
+        }
+
+        /* İLETİŞİM */
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .contact-info {
+            background-color: #141820;
+            padding: 35px;
+            border-radius: 8px;
+            border: 1px solid #222733;
+        }
+
+        .contact-item {
+            margin-bottom: 25px;
+        }
+
+        .contact-item h4 {
+            color: #ff6b00;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .contact-item p {
+            color: #cccccc;
+        }
+
+        .contact-form-card {
+            background-color: #141820;
+            padding: 35px;
+            border-radius: 8px;
+            border: 1px solid #222733;
+        }
+
+        .contact-form-card h3 {
+            color: #ffffff;
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #aaaaaa;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            background-color: #0b0d10;
+            border: 1px solid #2a303c;
+            border-radius: 4px;
+            color: #ffffff;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: #ff6b00;
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        footer {
+            background-color: #07080a;
+            padding: 30px 6%;
+            text-align: center;
+            border-top: 1px solid #1a1e26;
+            color: #777777;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            section {
+                padding: 50px 5%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV BAR START -->
+    <nav class="navbar">
+        <a href="#anasayfa" class="logo">
+            <svg class="logo-icon" viewBox="0 0 24 24">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="#ff6b00" stroke-width="2" fill="none"/>
+            </svg>
+            <span>ÇELİK <strong>SONDAJ</strong></span>
+        </a>
+
+        <input type="checkbox" id="menu-toggle" class="menu-checkbox">
+
+        <label for="menu-toggle" class="hamburger-btn" aria-label="Menüyü Aç">
+            <svg class="icon-open" viewBox="0 0 24 24"><path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </label>
+
+        <div class="menu-overlay"></div>
+
+        <div class="nav-menu">
+            <label for="menu-toggle" class="close-btn" aria-label="Menüyü Kapat">
+                <svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </label>
+
+            <ul>
+                <li><label for="menu-toggle"><a href="#anasayfa">ANASAYFA</a></label></li>
+                <li><label for="menu-toggle"><a href="#hakkimizda">HAKKIMIZDA</a></label></li>
+                <li><label for="menu-toggle"><a href="#ekibimiz">EKİBİMİZ</a></label></li>
+                <li><label for="menu-toggle"><a href="#hizmetler">HİZMETLERİMİZ</a></label></li>
+                <li><label for="menu-toggle"><a href="#iletisim">İLETİŞİM</a></label></li>
+            </ul>
+        </div>
+    </nav>
+    <!-- NAV BAR END -->
+
+    <!-- HERO SECTION -->
+    <section id="anasayfa" class="hero">
+        <div class="hero-content">
+            <h1>YERALTININ GÜCÜNÜ <span>KEŞFEDİN</span></h1>
+            <p>Balıkesir Çelik Sondaj Ltd. Şti. olarak su sondajı, jeotermal arama ve zemin etüdü hizmetlerinde güvenilir çözümler sunuyoruz.</p>
+            <a href="#iletisim" class="btn-primary">TEKLİF ALIN</a>
+        </div>
+    </section>
+
+    <!-- HAKKIMIZDA SECTION -->
+    <section id="hakkimizda">
+        <div class="section-title">
+            <h2>Hakkımızda</h2>
+        </div>
+        <div class="about-container">
+            <div class="about-text">
+                <h3>Çelik Sondaj Güvencesi İle Derinlerdeki Mükemmellik</h3>
+                <p>Balıkesir Çelik Sondaj Ltd. Şti. olarak tarımsal sulama, sanayi su ihtiyaçları ve jeolojik araştırmalarda uzun yıllardır hizmet veriyoruz.</p>
+                <p>Mühendis kadromuz ve tecrübeli saha ekibimiz ile en zorlu arazi şartlarında yüksek performanslı sondaj çalışmaları yürütüyoruz.</p>
+            </div>
+            <div class="about-image">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTE89uMAu2emEaZhgtZPa8ObNFw2X_LMpQS1oQ1Y4QXlw&s=10" alt="Sondaj Sahası">
+            </div>
+        </div>
+    </section>
+
+    <!-- EKİBİMİZ SECTION -->
+    <section id="ekibimiz">
+        <div class="section-title">
+            <h2>Yönetim ve Saha Ekibimiz</h2>
+        </div>
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="team-info">
+                    <h3>Hasan Çelik</h3>
+                    <span>Jeoloji Mühendisi (Genel Müdür)</span>
+                </div>
+            </div>
+            <div class="team-card">
+                <div class="team-info">
+                    <h3>Hüseyin Aksay</h3>
+                    <span>Sondör</span>
+                </div>
+            </div>
+            <div class="team-card">
+                <div class="team-info">
+                    <h3>Salih Aydın</h3>
+                    <span>Sondör</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HİZMETLERİMİZ SECTION -->
+    <section id="hizmetler">
+        <div class="section-title">
+            <h2>Hizmetlerimiz</h2>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1777059017695-ce78bfcfc62a?ixid=M3w3Nzk0OTl8MHwxfHNlYXJjaHw1fHx3YXRlciUyMGRyaWxsfGVufDF8fHx8MTc5MTg5ODc4MHww&ixlib=rb-4.1.0&w=1080&q=80&fit=max&fm=jpg&cs=tinysrgb" alt="Su Sondajı">
+                <div class="service-info">
+                    <h3>Su Sondajı</h3>
+                    <p>Tarımsal ve endüstriyel kullanım için yüksek verimli su kuyusu açma ve borulama işlemleri.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <img src="https://images.pexels.com/photos/19499959/pexels-photo-19499959/free-photo-of-izlanda-daki-strokkur-gayzeri.jpeg" alt="Jeotermal Sondaj">
+                <div class="service-info">
+                    <h3>Jeotermal Sondaj</h3>
+                    <p>Sıcak su kaynakları ve jeotermal enerji aramalarına yönelik teknik sondaj faaliyetleri.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1513828583688-c52646db42da?auto=format&fit=crop&w=600&q=80" alt="Zemin Etüdü">
+                <div class="service-info">
+                    <h3>Zemin Etüdü</h3>
+                    <p>İnşaat projeleri öncesi zemin mekaniği ve jeofizik analiz çalışmaları.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- İLETİŞİM SECTION -->
+    <section id="iletisim">
+        <div class="section-title">
+            <h2>İletişim</h2>
+        </div>
+        <div class="contact-container">
+            <div class="contact-info">
+                <div class="contact-item">
+                    <h4>Firma Adı</h4>
+                    <p>Balıkesir Çelik Sondaj Ltd. Şti.</p>
+                </div>
+                <div class="contact-item">
+                    <h4>E-Posta</h4>
+                    <p>celiksondaj@hotmail.com</p>
+                </div>
+                <div class="contact-item">
+                    <h4>Web Adresi</h4>
+                    <p>www.celiksondaj.com</p>
+                </div>
+            </div>
+            
+            <iframe src="https://maps.google.com/maps?q=39.674959993919664,27.92238616103052&hl=tr&z=16&output=embed" style="width: 100%; height: 100%; min-height: 350px; border: 0; border-radius: 8px; display: block;"></iframe>            
+            
+            <div class="contact-form-card">
+                <h3>Bize Mesaj Gönderin</h3>
+                <form action="mailto:info@celiksondaj.com" method="post" enctype="text/plain">
+                    <div class="form-group">
+                        <label for="name">Adınız Soyadınız</label>
+                        <input type="text" id="name" name="Ad Soyad" class="form-control" placeholder="Örn: Ahmet Yılmaz" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">E-Posta Adresiniz</label>
+                        <input type="email" id="email" name="E-Posta" class="form-control" placeholder="Örn: ahmet@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Telefon Numaranız</label>
+                        <input type="tel" id="phone" name="Telefon" class="form-control" placeholder="05XX XXX XX XX">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Mesajınız veya Teklif Talebiniz</label>
+                        <textarea id="message" name="Mesaj" class="form-control" placeholder="Talebinizi detaylandırın..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary" style="width: 100%;">GÖNDER</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Balıkesir Çelik Sondaj Ltd. Şti. Tüm Hakları Saklıdır.</p>
+    </footer>
+
+</body>
+</html>
